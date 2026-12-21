@@ -666,6 +666,10 @@
     };
     let flowSteps = [];   // 現在のステップ列
     let stepIdx = 0;
+    let matchCompleteFired = false;
+    function trackEvent(name) {
+      if (typeof gtag === "function") gtag("event", name);
+    }
 
     const BASE_STEPS = [
       { key:"age", label:"年代", title:"あなたの年代を教えてください", sub:"おすすめしてくれる人との結びつきに使います。", type:"single", options:OPT.age },
@@ -943,8 +947,12 @@
             '<button class="link-btn" type="button" id="toSenderBtn2">贈る人として本を申し出る →</button>' +
           '</div>' +
         '</div>';
+      if (!matchCompleteFired) {
+        matchCompleteFired = true;
+        trackEvent("match_complete");
+      }
       renderRegister();
-      document.getElementById("toSenderBtn2").addEventListener("click", openSender);
+      document.getElementById("toSenderBtn2").addEventListener("click", () => { trackEvent("sender_start_click"); openSender(); });
       document.getElementById("restartBtn").addEventListener("click", () => {
         state.answers = {}; state.diagAnswers = []; state.book = null;
         flowSteps = BASE_STEPS.slice(); stepIdx = 0; renderStep();
@@ -1023,7 +1031,7 @@
           '<button class="btn ghost" type="button" id="toSenderBtn">つぎは、贈る人として本を申し出る →</button>' +
           '<div><button class="link-btn" type="button" id="doneToBoard">掲示板で、贈りたい人を探す →</button></div>' +
         '</div>';
-      document.getElementById("toSenderBtn").addEventListener("click", openSender);
+      document.getElementById("toSenderBtn").addEventListener("click", () => { trackEvent("sender_start_click"); openSender(); });
       document.getElementById("doneToBoard").addEventListener("click", scrollToBoard);
     }
 
@@ -1231,6 +1239,7 @@
     /* ヒーローの主ボタンは、掲示板投稿フォーム（CONFIG）へ直接つなぐ */
     const heroPostBtn = document.getElementById("heroPostBtn");
     if (heroPostBtn && formReady(CONFIG.boardForm)) heroPostBtn.href = CONFIG.boardForm.action;
+    if (heroPostBtn) heroPostBtn.addEventListener("click", () => { trackEvent("board_post_click"); });
     /* 送り手ティザーの開始ボタンは、掲示板カードと同じ動作（送り手フォームを開く） */
     const teaserOfferBtn = document.getElementById("teaserOfferBtn");
     if (teaserOfferBtn) teaserOfferBtn.addEventListener("click", openSender);
