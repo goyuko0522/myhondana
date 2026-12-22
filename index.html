@@ -251,6 +251,7 @@
   </head>
   <body>
     <div class="wrap">
+    <main>
 
       <!-- ===================== HERO ===================== -->
       <header class="hero">
@@ -265,20 +266,33 @@
           <figcaption>誰かがあなたのために選んだ一冊と、出会う場所です。</figcaption>
         </figure>
         <div class="cta-main">
-          <a class="btn" id="heroPostBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-ofDWSLw9jd1F0oWVhvVrRU50vCYbyFnc0-7VwoMKAqm2-w/viewform" target="_blank" rel="noopener" style="font-size:17px;padding:14px 38px">気分を投稿する</a>
-          <p class="cta-note">Googleフォームが開きます。無料で、名前は出ません。</p>
+          <button class="btn" type="button" data-scroll="#flow" style="font-size:17px;padding:14px 38px">9つの質問で、私の1冊を見る</button>
+          <p class="cta-note">登録なし・無料。タップだけで約1〜2分です。今はおすすめの提示までで、本は届きません。</p>
         </div>
         <div class="cta-list">
           <div class="cta-item">
-            <button class="btn ghost" type="button" data-scroll="#flow">質問に答えて、おすすめを見る</button>
-            <p class="cta-note">9つの質問にタップで答えるだけ。約1〜2分で、その場で1冊出ます。</p>
+            <a class="btn ghost small" id="heroPostBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSc-ofDWSLw9jd1F0oWVhvVrRU50vCYbyFnc0-7VwoMKAqm2-w/viewform" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;line-height:1.6">掲示板で気分を投稿する</a>
+            <p class="cta-note">Googleフォームが開きます。無料で、名前は出ません。</p>
           </div>
           <div class="cta-item">
-            <button class="btn ghost" type="button" data-scroll="#shelf">みんなの本棚を見る</button>
-            <p class="cta-note">おすすめされてきた、実在の文庫28冊です。</p>
+            <button class="btn ghost small" type="button" data-scroll="#shelf">みんなの本棚を見る</button>
+            <p class="cta-note">運営が『まずの一冊』として選んだ文庫28冊です。</p>
           </div>
         </div>
       </header>
+
+      <!-- ===================== STATUS ===================== -->
+      <section class="block" style="margin-top:30px" aria-label="今できることと準備中のこと">
+        <div style="display:grid;gap:12px">
+          <div class="note-box">
+            <strong>今できること：</strong>9つの質問のおすすめ提示と、掲示板でのおすすめし合い（どちらも無料）
+          </div>
+          <div class="note-box">
+            <strong>準備中：</strong>紙の本が届くサービス。開始のお知らせを受け取る<br />
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdR8JBx3TmYeUiV9_eNjg3-mLyIntoRPEdw_qeKLR8d8IXoNQ/viewform" target="_blank" rel="noopener">発売通知を受け取る（Googleフォーム）</a>
+          </div>
+        </div>
+      </section>
 
       <!-- ===================== HOW ===================== -->
       <section class="block" aria-labelledby="how-h">
@@ -290,54 +304,22 @@
         <div class="how">
           <div class="step-card">
             <p class="num">ステップ 1</p>
-            <h3>気分や悩みを投稿する</h3>
-            <p>掲示板に、今の気分や悩み、読みたい気持ちを書いて投稿します。名前や連絡先は出ません。</p>
+            <h3>9つの質問にタップで答える</h3>
+            <p>年代や今の気分、性格タイプなどをタップで選ぶだけ。登録なしで、約1〜2分で終わります。</p>
           </div>
           <div class="step-card">
             <p class="num">ステップ 2</p>
-            <h3>誰かがあなたに合う本をおすすめしてくれる</h3>
-            <p>投稿を読んだ人が、あなたに合うと思う本を、タイトルと著者つきでおすすめしてくれます。おすすめしてくれた人の年代や性格が分かります。</p>
+            <h3>その場で1冊出る</h3>
+            <p>おすすめした人の属性と理由に加えて、あらすじ・価格・購入先つきで、その場で1冊を提示します。</p>
           </div>
           <div class="step-card">
             <p class="num">ステップ 3</p>
-            <h3>気に入ったら、自分で買って読んでみる</h3>
-            <p>気になった本は、書店やネットで自分で買って読んでみてください。投稿もおすすめも、無料です。</p>
+            <h3>気に入ったら自分で買って読んでみる</h3>
+            <p>気になった本は、書店やネットで自分で買って読んでみてください。おすすめの提示は無料です。</p>
           </div>
         </div>
         <div class="note-box" style="margin-top:16px">
-          <strong>投稿しなくても使えます。</strong>
-          年代や好きなジャンル、性格タイプに答えると、あなたに合う人がおすすめした本を、その場で一冊提示します（下の「あなたの一冊を探す」から）。
-          将来は、タイトルを伏せたまま紙の本が届くサービスも準備中です。
-        </div>
-      </section>
-
-      <!-- ===================== BOARD ===================== -->
-      <section class="block" id="board" aria-labelledby="board-h">
-        <div class="sec-head">
-          <div class="rule"></div>
-          <h2 id="board-h">掲示板</h2>
-          <p>
-            悩みや気分、今の気持ちを投稿すると、読んだ人があなたに合う一冊を、
-            タイトルと著者つきでおすすめしてくれます。名前や連絡先は表示されません。
-          </p>
-        </div>
-        <div class="note-box" style="margin-bottom:22px">
-          <strong>投稿と掲載について。</strong>
-          投稿はGoogleフォームで受け付けています。掲載されるのは、運営が内容を確認したものだけです。
-        </div>
-        <p class="shelf-note" style="margin:0 0 8px;text-align:left">カテゴリで見る</p>
-        <div class="shelf-filters" id="boardFilters" role="group" aria-label="掲示板の絞り込み（カテゴリ）" style="justify-content:flex-start"></div>
-        <div class="board-grid" id="boardGrid"></div>
-        <p class="shelf-note">いま並んでいるのは、すべて「投稿の例」です。実際の投稿が集まり次第、運営の確認を経てここに掲載します。</p>
-        <div class="board-actions" id="boardActions"></div>
-      </section>
-
-      <!-- ===================== MID CTA ===================== -->
-      <section class="block" aria-label="あなたの一冊を探すへの案内">
-        <div class="note-box" style="text-align:center">
-          <p style="margin:0 0 14px;font-size:17px;font-weight:600;color:var(--ink)">自分の気分に合う本も探せます</p>
-          <button class="btn ghost" type="button" data-scroll="#flow">質問に答えて、おすすめを見る</button>
-          <p class="cta-note">9つの質問にタップで答えるだけ。約1〜2分で、その場で1冊出ます。</p>
+          掲示板では、今の気分を投稿して誰かにおすすめしてもらうこともできます。
         </div>
       </section>
 
@@ -347,6 +329,10 @@
           <div class="rule"></div>
           <h2 id="flow-h">あなたの一冊を探す</h2>
           <p>タップで選ぶだけ。全体で約1〜2分です。</p>
+        </div>
+        <div class="note-box" style="margin-bottom:18px">
+          <strong>はじめる前に。</strong>
+          答えた内容は、このページの中でおすすめを選ぶためだけに使われ、自動で送信されることはありません。受け取り希望や申し出を送信した場合、その内容は運営のGoogleフォームに保存されます。削除したいときは Instagram @myhondana_app のDMでご連絡ください。性別・職種・性格タイプは任意です。答えなくてもおすすめは出ます。
         </div>
         <div class="flow-card" id="flowCard"><!-- JS renders steps here --></div>
       </section>
@@ -378,7 +364,7 @@
         <div class="sec-head">
           <div class="rule"></div>
           <h2 id="shelf-h">みんなの本棚</h2>
-          <p>みんながおすすめした本が並んでいます。年代や性格タイプごとに見ることができます。</p>
+          <p>運営が『まずの一冊』として選んだ、厳選28冊の文庫です。選ぶ基準は、文庫で手に入りやすいこと、長さが読み切れる範囲にあること、気分やジャンルの幅があること。棚はこれから少しずつ増やしていきます。年代や性格タイプごとに見ることができます。</p>
         </div>
         <p class="shelf-note" style="margin:0 0 8px;text-align:left">年代で見る</p>
         <div class="shelf-filters" id="shelfFilters" role="group" aria-label="棚の絞り込み（年代）" style="justify-content:flex-start"></div>
@@ -388,6 +374,29 @@
         <p class="shelf-note">ここに並ぶ本は、実際に売られている文庫28冊の中から選んだものです。</p>
       </section>
 
+      <!-- ===================== BOARD ===================== -->
+      <section class="block" id="board" aria-labelledby="board-h">
+        <div class="sec-head">
+          <div class="rule"></div>
+          <h2 id="board-h">掲示板</h2>
+          <p>
+            悩みや気分、今の気持ちを投稿すると、読んだ人があなたに合う一冊を、
+            タイトルと著者つきでおすすめしてくれます。名前や連絡先は表示されません。
+          </p>
+        </div>
+        <div class="note-box" style="margin-bottom:22px">
+          <strong>投稿の流れ。</strong>
+          フォームで投稿（全7問・メールアドレス不要・名前は出ません）→ 運営が内容を確認 → 掲示板に掲載（目安は数日以内）→ 読んだ人がおすすめを出します。おすすめが付くまで時間がかかることがあり、付かない場合もあります。その場合は運営からおすすめを出します。
+        </div>
+        <h3 style="font-size:17px;font-weight:600;margin:0 0 4px">いま募集中の投稿（例）</h3>
+        <p class="shelf-note" style="text-align:left;margin:0 0 14px">まだ実際の投稿はありません。最初の投稿を募集中です。以下は投稿の例です。</p>
+        <p class="shelf-note" style="margin:0 0 8px;text-align:left">カテゴリで見る</p>
+        <div class="shelf-filters" id="boardFilters" role="group" aria-label="掲示板の絞り込み（カテゴリ）" style="justify-content:flex-start"></div>
+        <div class="board-grid" id="boardGrid"></div>
+        <div class="board-actions" id="boardActions"></div>
+      </section>
+
+    </main>
       <footer>
         <p class="brand">myhondana</p>
         <p>気分や悩みを投稿すると、誰かがあなたに合う本をおすすめしてくれる、無料の本マッチングサービス。</p>
@@ -515,115 +524,171 @@
       { title:"博士の愛した数式", author:"小川洋子", label:"新潮文庫", spine:"#5b6e8c",
         genres:["文学"], moods:["静かに浸りたい","心を温めたい"], purposes:["感動したい","寝る前のひととき"],
         theme:"記憶と数字をめぐる、静かな絆の物語", vibe:"凪のような静けさ。数字の美しさに心がほどけていく",
-        pages:300, tags:[], rec:{ age:"40代", gender:"女性", job:"教育関係", type:"INFJ" } },
+        pages:304, price:"693円", buy:"https://www.shinchosha.co.jp/book/121523", trial:"https://www.shinchosha.co.jp/book/121523/preview/",
+        synopsis:"交通事故で記憶が80分しか持たなくなった元数学者「博士」のもとへ、家政婦の「私」が派遣される。博士は数字を通じて「私」やその息子ルートと心を通わせ、三人は家族のような穏やかな日々を築いていく。第1回本屋大賞受賞作。",
+        tags:[], rec:{ age:"40代", gender:"女性", job:"教育関係", type:"INFJ" } },
       { title:"夜のピクニック", author:"恩田陸", label:"新潮文庫", spine:"#3e5c50",
         genres:["青春・成長","文学"], moods:["わくわくしたい","心を温めたい"], purposes:["没入したい","気分転換"],
         theme:"一夜を歩き通す高校生たちの、最後の行事", vibe:"夜の空気と足音。歩くほどに気持ちが近づいていく爽やかさ",
-        pages:380, tags:[], rec:{ age:"20代", gender:"女性", job:"学生", type:"ENFP" } },
+        pages:464, price:"880円", buy:"https://www.shinchosha.co.jp/book/123417/", trial:"https://www.shinchosha.co.jp/book/123417/preview/",
+        synopsis:"高校生活最後の伝統行事「歩行祭」で、生徒たちは夜を徹して80キロを歩き通す。甲田貴子は三年間誰にも言えなかった秘密を清算する小さな賭けを胸に歩き出し、親友たちと語らいながら特別な一夜を過ごす。第2回本屋大賞受賞作。",
+        tags:[], rec:{ age:"20代", gender:"女性", job:"学生", type:"ENFP" } },
       { title:"蜜蜂と遠雷", author:"恩田陸", label:"幻冬舎文庫", spine:"#8c6d3f",
         genres:["文学","青春・成長"], moods:["わくわくしたい","静かに浸りたい"], purposes:["没入したい","感動したい"],
         theme:"ピアノコンクールに集う若き才能たちの競演", vibe:"音楽が聴こえてくるような臨場感。情熱に圧倒される長編",
-        pages:830, tags:["long"], rec:{ age:"30代", gender:"女性", job:"クリエイティブ職", type:"ENFJ" } },
+        pages:968, price:"上下巻・各924円", buy:"https://www.gentosha.co.jp/book/detail/9784344428522/", trial:"https://www.gentosha.jp/viewer/viewer.html?cid=9216&lin=1",
+        synopsis:"国際ピアノコンクールを舞台に、自宅に楽器を持たない少年・風間塵、かつての天才少女・栄伝亜夜、楽器店勤務のサラリーマン・高島明石、優勝候補のマサルという4人のピアニストが、それぞれの事情を抱えて勝負に挑む姿を描く。直木賞と本屋大賞をダブル受賞した作品で、文庫版は上下巻。",
+        tags:["long"], rec:{ age:"30代", gender:"女性", job:"クリエイティブ職", type:"ENFJ" } },
       { title:"コンビニ人間", author:"村田沙耶香", label:"文春文庫", spine:"#b0512f",
         genres:["文学"], moods:["考えを深めたい","軽く気分転換したい"], purposes:["新しい世界と出会いたい","気分転換"],
         theme:"「普通」とは何かを問う、コンビニ店員の日常", vibe:"乾いたユーモアと鋭い観察。短くて、読み終えてから考えが残る",
-        pages:170, tags:[], rec:{ age:"30代", gender:"女性", job:"会社員", type:"INTP" } },
+        pages:176, price:"693円", buy:"https://books.bunshun.jp/ud/book/num/9784167911300", trial:null,
+        synopsis:"36歳未婚、コンビニのアルバイト歴18年目の古倉恵子は、店員でいるときだけ世界の歯車になれる感覚を持っている。婚活目的で入ってきた新入り男性・白羽にその生き方を否定され、世間の「普通」と自分のあり方を見つめ直していく。第155回芥川賞受賞作。",
+        tags:[], rec:{ age:"30代", gender:"女性", job:"会社員", type:"INTP" } },
       { title:"告白", author:"湊かなえ", label:"双葉文庫", spine:"#33302e",
         genres:["ミステリー"], moods:["わくわくしたい","考えを深めたい"], purposes:["没入したい"],
         theme:"ひとつの事件をめぐる、告白の連鎖", vibe:"張りつめた緊張感。ページをめくる手が止まらない重厚な一冊",
-        pages:320, tags:["heavy","dark"], rec:{ age:"40代", gender:"女性", job:"医療・福祉職", type:"INTJ" } },
+        pages:317, price:"770円", buy:"https://www.futabasha.co.jp/booksdb/book/bookview/978-4-575-51344-8.html", trial:null,
+        synopsis:"愛娘を校内で亡くした中学校教師が、終業式のホームルームで「愛美は事故ではなく、このクラスの生徒に殺された」と告白する。語り手が級友、犯人、その家族へと次々に移る中で事件の全体像が浮かび上がっていく、湊かなえのデビュー作。",
+        tags:["heavy","dark"], rec:{ age:"40代", gender:"女性", job:"医療・福祉職", type:"INTJ" } },
       { title:"阪急電車", author:"有川浩", label:"幻冬舎文庫", spine:"#7a4a56",
         genres:["文学","恋愛"], moods:["心を温めたい","軽く気分転換したい"], purposes:["気分転換","寝る前のひととき"],
         theme:"片道15分の電車に乗り合わせた人々の、小さな物語", vibe:"ほっとする温かさ。短い章の連なりで、少しずつ読める",
-        pages:320, tags:[], rec:{ age:"50代", gender:"女性", job:"サービス・接客職", type:"ESFJ" } },
+        pages:272, price:"759円", buy:"https://www.gentosha.co.jp/book/detail/9784344415133/", trial:"https://www.gentosha.jp/viewer/viewer.html?cid=1289&lin=1",
+        synopsis:"阪急今津線の片道わずか15分の車内を舞台に、乗り合わせた乗客たちの恋の始まりや別れの兆しが駅ごとに少しずつ交差していく連作短編集。人数分の人生を乗せた電車が紡ぐ、小さな奇跡の物語。",
+        tags:[], rec:{ age:"50代", gender:"女性", job:"サービス・接客職", type:"ESFJ" } },
       { title:"ツバキ文具店", author:"小川糸", label:"幻冬舎文庫", spine:"#a3764f",
         genres:["文学"], moods:["心を温めたい","静かに浸りたい"], purposes:["寝る前のひととき","感動したい"],
         theme:"鎌倉で手紙の代書を営む女性と、届く思いの数々", vibe:"手紙の温もりと鎌倉の季節感。ゆったりした時間が流れる",
-        pages:360, tags:[], rec:{ age:"40代", gender:"女性", job:"主婦・主夫", type:"ISFJ" } },
+        pages:352, price:"759円", buy:"https://www.gentosha.co.jp/book/detail/9784344427617/", trial:null,
+        synopsis:"鎌倉で小さな文具店を営みながら手紙の代書を請け負う鳩子のもとに、絶縁状や借金のお断り、天国からの手紙など風変わりな依頼が舞い込む。身近だからこそ伝えられない依頼者の心に寄り添ううち、仲違いしたまま逝った祖母への想いに気づいていく。",
+        tags:[], rec:{ age:"40代", gender:"女性", job:"主婦・主夫", type:"ISFJ" } },
       { title:"舟を編む", author:"三浦しをん", label:"光文社文庫", spine:"#44586e",
         genres:["文学"], moods:["静かに浸りたい","考えを深めたい"], purposes:["学び・教養","感動したい"],
         theme:"辞書作りに情熱を注ぐ編集者たちの長い航海", vibe:"言葉への愛と、仕事に打ち込む人々の誠実さが胸を打つ",
-        pages:450, tags:[], rec:{ age:"30代", gender:"男性", job:"会社員", type:"ISTJ" } },
+        pages:352, price:"880円", buy:"https://www.kobunsha.com/shelf/book/isbn/9784334768805", trial:null,
+        synopsis:"出版社の営業部員・馬締光也は、言葉への鋭い感覚を買われて辞書編集部に引き抜かれる。新しい辞書『大渡海』の完成を目指し、個性豊かな同僚たちや日本語研究に人生を捧げる老学者とともに長い編纂の旅を続けるなかで、彼自身の不器用な恋も動き出す。第9回本屋大賞受賞のお仕事小説。",
+        tags:[], rec:{ age:"30代", gender:"男性", job:"会社員", type:"ISTJ" } },
       { title:"本日は、お日柄もよく", author:"原田マハ", label:"徳間文庫", spine:"#96684a",
         genres:["文学"], moods:["背中を押してほしい","心を温めたい"], purposes:["感動したい","新しい世界と出会いたい"],
         theme:"言葉の力に魅せられた女性が、スピーチライターを目指す", vibe:"言葉に背中を押される爽快感。読み終えると前を向きたくなる",
-        pages:380, tags:[], rec:{ age:"20代", gender:"女性", job:"会社員", type:"ENFJ" } },
+        pages:381, price:"935円", buy:"https://books.rakuten.co.jp/rb/12285428/", trial:null,
+        synopsis:"OLの二ノ宮こと葉は、片思いしていた幼なじみの結婚披露宴で、伝説のスピーチライター・久遠久美の祝辞に感動し、久美に弟子入りする。言葉の修行を積んで成長したこと葉は、やがて父の遺志を継いで衆議院選に立つ幼なじみの選挙を、スピーチライターとして支えることになる。言葉の力をハートフルに描いたお仕事小説。",
+        tags:[], rec:{ age:"20代", gender:"女性", job:"会社員", type:"ENFJ" } },
       { title:"52ヘルツのクジラたち", author:"町田そのこ", label:"中公文庫", spine:"#3f6d7e",
         genres:["文学"], moods:["泣きたい","心を温めたい"], purposes:["感動したい"],
         theme:"届かない声を持つ者同士が、静かに出会うまで", vibe:"痛みと再生の物語。涙のあとに、小さな希望が残る",
-        pages:340, tags:["heavy"], rec:{ age:"30代", gender:"女性", job:"医療・福祉職", type:"INFP" } },
+        pages:320, price:"880円", buy:"https://www.chuko.co.jp/product/207370/", trial:null,
+        synopsis:"他のクジラには聞き取れない高い周波数で鳴く「52ヘルツのクジラ」のように、誰にも声が届かなかった人々の物語。自分の人生を家族に搾取されてきた女性・貴瑚と、母に虐待され「ムシ」と呼ばれていた少年が出会い、互いの孤独に寄り添いながら新たな一歩を踏み出していく。2021年本屋大賞第1位。",
+        tags:["heavy"], rec:{ age:"30代", gender:"女性", job:"医療・福祉職", type:"INFP" } },
       { title:"汝、星のごとく", author:"凪良ゆう", label:"講談社文庫", spine:"#4a4460",
         genres:["文学","恋愛"], moods:["泣きたい","静かに浸りたい"], purposes:["感動したい","没入したい"],
         theme:"島で出会った二人が、運命に抗いながら生きる姿", vibe:"切なくも強い、愛と自立の物語。余韻が長く残る",
-        pages:430, tags:["heavy","romance"], rec:{ age:"20代", gender:"女性", job:"サービス・接客職", type:"ISFP" } },
+        pages:456, price:"990円", buy:"https://www.kodansha.co.jp/book/products/0000413490", trial:null,
+        synopsis:"風光明媚な瀬戸内の島で育った暁海と、自由奔放な母の恋愛に振り回されて島へ転校してきた櫂。ともに孤独と欠落を抱えた二人は惹かれ合い、すれ違い、ぶつかり合いながら成長していく。生きることの自由さと不自由さを描いた、2023年本屋大賞受賞の愛の物語。",
+        tags:["heavy","romance"], rec:{ age:"20代", gender:"女性", job:"サービス・接客職", type:"ISFP" } },
       { title:"傲慢と善良", author:"辻村深月", label:"朝日文庫", spine:"#6e5a7e",
         genres:["文学","恋愛"], moods:["考えを深めたい","静かに浸りたい"], purposes:["新しい世界と出会いたい"],
         theme:"婚活のすれ違いから見えてくる、人の心の癖", vibe:"身に覚えのある刺さり方。自分と向き合う読書になる",
-        pages:490, tags:["romance"], rec:{ age:"30代", gender:"女性", job:"会社員", type:"INFJ" } },
+        pages:504, price:"891円", buy:"https://publications.asahi.com/product/23639.html", trial:null,
+        synopsis:"婚約者・坂庭真実が忽然と姿を消した。その行方を探すため、西澤架は彼女の「過去」と向き合うことになる。進学、就職、恋愛、結婚――人生のあらゆる選択は本当に自分で決めてきたのか。現代社会の生きづらさを浮かび上がらせる恋愛ミステリ。",
+        tags:["romance"], rec:{ age:"30代", gender:"女性", job:"会社員", type:"INFJ" } },
       { title:"キッチン", author:"吉本ばなな", label:"角川文庫", spine:"#c08a3e",
         genres:["文学"], moods:["心を温めたい","静かに浸りたい"], purposes:["寝る前のひととき","感動したい"],
         theme:"喪失のそばにある、台所と光の物語", vibe:"やわらかな文体で悲しみに寄り添う、短く美しい一冊",
-        pages:220, tags:["heavy"], rec:{ age:"20代", gender:"女性", job:"学生", type:"INFP" } },
+        pages:208, price:"462円", buy:"https://www.kadokawa.co.jp/product/199999180008/", trial:null,
+        synopsis:"唯一の肉親であった祖母を亡くしたみかげは、祖母と仲の良かった雄一とその母（実は父親）の家に同居することになる。台所のある日々の暮らしのなかで、何気ない二人の優しさに触れ、孤独な心が少しずつ和らいでいく。表題作のほか「満月―キッチン2」「ムーンライト・シャドウ」を収録したデビュー短編集。",
+        tags:["heavy"], rec:{ age:"20代", gender:"女性", job:"学生", type:"INFP" } },
       { title:"西の魔女が死んだ", author:"梨木香歩", label:"新潮文庫", spine:"#5f7350",
         genres:["文学","青春・成長"], moods:["心を温めたい","静かに浸りたい"], purposes:["感動したい","寝る前のひととき"],
         theme:"祖母との山里の暮らしで育つ、少女の心", vibe:"草花と手仕事の香り。読むほどに呼吸が深くなる",
-        pages:250, tags:[], rec:{ age:"50代", gender:"女性", job:"教育関係", type:"ISFJ" } },
+        pages:240, price:"649円", buy:"https://www.shinchosha.co.jp/book/125332", trial:"https://www.shinchosha.co.jp/book/125332/preview/",
+        synopsis:"中学に進んでまもなく、どうしても学校へ足が向かなくなった少女まい。初夏へ移るひと月あまりを、「西の魔女」こと大好きなおばあちゃんのもとで過ごすことになる。魔女の手ほどきの肝心かなめは「何でも自分で決める」こと。おばあちゃんとの暮らしを通して、まいは生きる力を取り戻していく。",
+        tags:[], rec:{ age:"50代", gender:"女性", job:"教育関係", type:"ISFJ" } },
       { title:"モモ", author:"ミヒャエル・エンデ", label:"岩波少年文庫", spine:"#7e6248",
         genres:["SF・ファンタジー","文学"], moods:["考えを深めたい","別世界に行きたい"], purposes:["新しい世界と出会いたい","学び・教養"],
         theme:"時間どろぼうと、少女モモの不思議な冒険", vibe:"寓話のやさしさと深さ。大人になってこそ刺さる物語",
-        pages:410, tags:[], rec:{ age:"40代", gender:"男性", job:"教育関係", type:"INFJ" } },
-      { title:"星の王子さま", author:"サン＝テグジュペリ", label:"新潮文庫", spine:"#4f6d8f",
+        pages:409, price:"880円", buy:"https://www.iwanami.co.jp/book/b269602.html", trial:null,
+        synopsis:"町はずれの円形劇場跡に住みついた不思議な少女モモは、人の話をじっくり聞く力で町の人々に愛されていた。そこへ人々の時間を盗む「灰色の男たち（時間どろぼう）」が現れ、町は余裕を失っていく。モモは盗まれた時間を人々に取り戻すため、時間の番人マイスター・ホラのもとへ向かう。",
+        tags:[], rec:{ age:"40代", gender:"男性", job:"教育関係", type:"INFJ" } },
+      { title:"星の王子さま", author:"サン＝テグジュペリ", label:"岩波文庫", spine:"#4f6d8f",
         genres:["文学","SF・ファンタジー"], moods:["静かに浸りたい","考えを深めたい"], purposes:["寝る前のひととき","感動したい"],
         theme:"小さな星の王子さまが教えてくれる、大切なこと", vibe:"短いけれど一生読み返せる、澄んだ水のような物語",
-        pages:150, tags:[], rec:{ age:"60代以上", gender:"女性", job:"主婦・主夫", type:"ISFP" } },
+        pages:220, price:"572円", buy:"https://www.iwanami.co.jp/book/b297935.html", trial:null,
+        synopsis:"サハラ砂漠に不時着した飛行士が、小さな星から旅してきた王子さまと出会う。王さまやうぬぼれ男など個性的な住人の星々をめぐった王子さまとの対話を通して、「かんじんなことは目に見えない」という大切なものの本質が描かれる。",
+        tags:[], rec:{ age:"60代以上", gender:"女性", job:"主婦・主夫", type:"ISFP" } },
       { title:"人間失格", author:"太宰治", label:"新潮文庫", spine:"#3a3a40",
         genres:["文学"], moods:["考えを深めたい","静かに浸りたい"], purposes:["学び・教養"],
         theme:"「恥の多い生涯」を送った男の手記", vibe:"暗く、しかし目が離せない。日本文学の深淵をのぞく一冊",
-        pages:180, tags:["heavy","dark"], rec:{ age:"20代", gender:"男性", job:"学生", type:"INTP" } },
+        pages:192, price:"440円", buy:"https://www.shinchosha.co.jp/book/100605/", trial:"https://www.shinchosha.co.jp/book/100605/preview/",
+        synopsis:"「恥の多い生涯を送って来ました」という告白から始まる、主人公・大庭葉蔵の手記。人とうまく関われず、自分を偽り道化を演じ続けた男が、過ちを重ねて自らに「失格」の判定を下すまでを描く、太宰治の代表作。",
+        tags:["heavy","dark"], rec:{ age:"20代", gender:"男性", job:"学生", type:"INTP" } },
       { title:"こころ", author:"夏目漱石", label:"新潮文庫", spine:"#59483a",
         genres:["文学"], moods:["静かに浸りたい","考えを深めたい"], purposes:["学び・教養","没入したい"],
         theme:"先生と私、そして明治の終わりの影", vibe:"静かな文体に潜む、人間の心の闇と誠実さ",
-        pages:290, tags:["heavy"], rec:{ age:"60代以上", gender:"男性", job:"教育関係", type:"ISTJ" } },
-      { title:"銀河鉄道の夜", author:"宮沢賢治", label:"新潮文庫", spine:"#39506e",
+        pages:384, price:"473円", buy:"https://www.shinchosha.co.jp/book/101013/", trial:"https://www.shinchosha.co.jp/book/101013/preview/",
+        synopsis:"鎌倉の海岸で学生の「私」が出会った謎めいた男性「先生」。心を開かない先生の過去は、親友Kと一人の女性をめぐる恋と裏切りの悲劇だった。先生の遺書となる分厚い手紙を通して、人間のエゴイズムと罪の意識が描かれる。",
+        tags:["heavy"], rec:{ age:"60代以上", gender:"男性", job:"教育関係", type:"ISTJ" } },
+      { title:"銀河鉄道の夜", author:"宮沢賢治", label:"新潮文庫（新編）", spine:"#39506e",
         genres:["文学","SF・ファンタジー"], moods:["静かに浸りたい","泣きたい"], purposes:["感動したい","寝る前のひととき"],
         theme:"ジョバンニとカムパネルラの、銀河をゆく旅", vibe:"透明な哀しみと星の光。短編も併録された宝石のような一冊",
-        pages:320, tags:["heavy"], rec:{ age:"40代", gender:"男性", job:"技術職", type:"INTJ" } },
+        pages:432, price:"539円", buy:"https://www.shinchosha.co.jp/book/109205/", trial:"https://www.shinchosha.co.jp/book/109205/preview/",
+        synopsis:"貧しく孤独な少年ジョバンニが、親友カムパネルラとともに銀河鉄道に乗って星空を旅する表題作をはじめ、「よだかの星」「オツベルと象」「セロ弾きのゴーシュ」など、宮沢賢治の童話14編を収録した短編集。",
+        tags:["heavy"], rec:{ age:"40代", gender:"男性", job:"技術職", type:"INTJ" } },
       { title:"ノルウェイの森", author:"村上春樹", label:"講談社文庫", spine:"#71563f",
         genres:["文学","恋愛"], moods:["静かに浸りたい","考えを深めたい"], purposes:["没入したい","感動したい"],
         theme:"1960年代末、喪失と再生のあいだを生きる青春", vibe:"静かな孤独とやさしさ。雨の日に読みたい長編",
-        pages:620, tags:["heavy","romance","long"], rec:{ age:"30代", gender:"男性", job:"クリエイティブ職", type:"INFP" } },
+        pages:592, price:"上下巻・上巻792円", buy:"https://www.kodansha.co.jp/book/products/0000203588", trial:null,
+        synopsis:"37歳になった「僕」が、ハンブルク空港でビートルズの「ノルウェイの森」を聞き、1969年の出来事を思い出す。親友の死をきっかけに心を病んだ直子と、奔放で生命力あふれる緑とのあいだで揺れる青春を描く、喪失と再生の恋愛小説。",
+        tags:["heavy","romance","long"], rec:{ age:"30代", gender:"男性", job:"クリエイティブ職", type:"INFP" } },
       { title:"重力ピエロ", author:"伊坂幸太郎", label:"新潮文庫", spine:"#8a4f3a",
         genres:["ミステリー","文学"], moods:["わくわくしたい","考えを深めたい"], purposes:["没入したい","気分転換"],
         theme:"落書き事件と遺伝子をめぐる、兄弟の物語", vibe:"軽妙な会話と伏線の気持ちよさ。家族の強さが残る",
-        pages:490, tags:[], rec:{ age:"30代", gender:"男性", job:"技術職", type:"ENTP" } },
-      { title:"アルジャーノンに花束を", author:"ダニエル・キイス", label:"ハヤカワ文庫", spine:"#5d7a68",
+        pages:496, price:"935円", buy:"https://www.shinchosha.co.jp/book/125023/", trial:null,
+        synopsis:"仙台で起きた連続放火事件と、火事を予見するような謎のグラフィティアート。過去に辛い出来事を抱えた兄・泉水と弟・春の兄弟が謎に迫るうち、グラフィティアートと遺伝子のルールとの奇妙な結びつきが見えてくる。家族の絆を描くミステリー。",
+        tags:[], rec:{ age:"30代", gender:"男性", job:"技術職", type:"ENTP" } },
+      { title:"アルジャーノンに花束を", author:"ダニエル・キイス", label:"ハヤカワ文庫NV〔新装版〕", spine:"#5d7a68",
         genres:["SF・ファンタジー"], moods:["泣きたい","考えを深めたい"], purposes:["感動したい","没入したい"],
         theme:"知能が急速に伸び、そして——青年の日記形式の記録", vibe:"読み進めるほど文体が変わる驚きと、深い切なさ",
-        pages:450, tags:["heavy"], rec:{ age:"40代", gender:"男性", job:"医療・福祉職", type:"INTJ" } },
-      { title:"三体", author:"劉慈欣", label:"ハヤカワ文庫", spine:"#2f4858",
+        pages:480, price:"1,980円（新装版）", buy:"https://www.hayakawa-online.co.jp/shop/g/g0000031555/", trial:null,
+        synopsis:"32歳になっても幼児なみの知能しかないチャーリイ・ゴードンは、知能を高める手術を受け、白ネズミのアルジャーノンと同じ経過をたどりながら天才へと変貌していく。その過程を本人の「経過報告」の形で描き、知性と人の心の真実を問いかける不朽の名作。",
+        tags:["heavy"], rec:{ age:"40代", gender:"男性", job:"医療・福祉職", type:"INTJ" } },
+      { title:"三体", author:"劉慈欣", label:"ハヤカワ文庫SF", spine:"#2f4858",
         genres:["SF・ファンタジー"], moods:["別世界に行きたい","わくわくしたい"], purposes:["没入したい","新しい世界と出会いたい"],
         theme:"文化大革命から始まる、人類と異星文明の邂逅", vibe:"壮大なスケールに圧倒される。理系の知的好奇心を刺激する長編",
-        pages:450, tags:["long"], rec:{ age:"30代", gender:"男性", job:"技術職", type:"INTJ" } },
-      { title:"プロジェクト・ヘイル・メアリー", author:"アンディ・ウィアー", label:"ハヤカワ文庫", spine:"#486581",
+        pages:640, price:"1,595円", buy:"https://books.rakuten.co.jp/rb/17752281/", trial:null,
+        synopsis:"文化大革命の中国で進められた秘密計画を発端に、現代の科学者たちが奇妙な仮想世界「三体」と接触し、人類と異星文明をめぐる壮大な物語が幕を開ける。中国発のSF三部作の第1作で、アジアの作家として初めてヒューゴー賞を受賞した。",
+        tags:["long"], rec:{ age:"30代", gender:"男性", job:"技術職", type:"INTJ" } },
+      { title:"プロジェクト・ヘイル・メアリー", author:"アンディ・ウィアー", label:"ハヤカワ文庫SF", spine:"#486581",
         genres:["SF・ファンタジー"], moods:["別世界に行きたい","わくわくしたい"], purposes:["没入したい","気分転換"],
         theme:"記憶を失って目覚めた男と、人類を救うたった一人の航海", vibe:"科学の工夫と友情の物語。上下巻を一気に読みたくなる面白さ",
-        pages:780, tags:["long"], rec:{ age:"20代", gender:"男性", job:"技術職", type:"ENTP" } },
+        pages:912, price:"上下巻・各1,650円", buy:"https://www.yodobashi.com/product/100000009004190524/", trial:null,
+        synopsis:"太陽のエネルギーを食らう未知の生命体アストロファージによって人類は滅亡の危機に瀕し、ひとりの男グレースが救済計画「プロジェクト・ヘイル・メアリー」のメンバーとして宇宙へ旅立つ。記憶を失った状態で宇宙船に目覚めた彼が、使命を取り戻しながら不可能なミッションに挑む極限のエンターテインメント。",
+        tags:["long"], rec:{ age:"20代", gender:"男性", job:"技術職", type:"ENTP" } },
       { title:"サピエンス全史", author:"ユヴァル・ノア・ハラリ", label:"河出文庫", spine:"#8c7a4a",
         genres:["エッセイ・ノンフィクション","歴史・時代"], moods:["考えを深めたい","別世界に行きたい"], purposes:["学び・教養","新しい世界と出会いたい"],
         theme:"人類はいかにして世界を支配するに至ったか", vibe:"視野がぐっと広がる知的興奮。上下巻の読み応え",
-        pages:880, tags:["long"], rec:{ age:"40代", gender:"男性", job:"会社員", type:"ENTJ" } },
-      { title:"思考の整理学", author:"外山滋比古", label:"ちくま文庫", spine:"#77713f",
+        pages:760, price:"上下巻・各1,089円", buy:"https://www.kawade.co.jp/np/isbn/9784309467887/", trial:null,
+        synopsis:"取るに足らない生き物だったホモ・サピエンスが、なぜ文明を築き世界を制覇できたのかを、認知革命・農業革命・人類の統一・科学革命という大きな流れでたどる人類史。上巻では人類の誕生から狩猟採集、農業革命を経て歴史の統一までを描く。",
+        tags:["long"], rec:{ age:"40代", gender:"男性", job:"会社員", type:"ENTJ" } },
+      { title:"思考の整理学", author:"外山滋比古", label:"ちくま文庫（新版）", spine:"#77713f",
         genres:["エッセイ・ノンフィクション","ビジネス・実用"], moods:["考えを深めたい","軽く気分転換したい"], purposes:["学び・教養"],
         theme:"アイデアを生み、育てるための思考法", vibe:"軽やかなエッセイ調。東大生に読み継がれてきたロングセラー",
-        pages:230, tags:[], rec:{ age:"50代", gender:"男性", job:"会社員", type:"ENTJ" } },
+        pages:256, price:"693円", buy:"https://chikumashobo.co.jp/product/9784480439123", trial:null,
+        synopsis:"自分の頭で考え、アイデアを生み出すための「思考法」を説いたエッセイ。考えを「寝させる」、うまく忘れる、といった発想の熟成法を、著者の体験をもとに軽やかに提示する。新版は2009年の東京大学での特別講義を増補した増補改訂版。",
+        tags:[], rec:{ age:"50代", gender:"男性", job:"会社員", type:"ENTJ" } },
       { title:"窓ぎわのトットちゃん", author:"黒柳徹子", label:"講談社文庫", spine:"#b57748",
         genres:["エッセイ・ノンフィクション"], moods:["心を温めたい","軽く気分転換したい"], purposes:["気分転換","感動したい"],
         theme:"トモエ学園でのびのび育った少女の、戦前の日々", vibe:"笑って、ほろりとする。電車の教室への憧れが蘇る",
-        pages:360, tags:[], rec:{ age:"50代", gender:"女性", job:"教育関係", type:"ENFJ" } },
+        pages:384, price:"880円", buy:"https://www.kodansha.co.jp/book/products/0000212183", trial:null,
+        synopsis:"小学校を退学になったトットちゃんが、電車の教室で知られるトモエ学園に転校し、「きみは、本当は、いい子なんだよ！」と言ってくれる校長先生のもとで、個性を伸ばす教育と友だちとの日々を通して成長していく自伝的物語。新組版は文庫版の本文の文字を大きくした版。",
+        tags:[], rec:{ age:"50代", gender:"女性", job:"教育関係", type:"ENFJ" } },
       { title:"店長がバカすぎて", author:"早見和真", label:"ハルキ文庫", spine:"#a3532f",
         genres:["文学"], moods:["軽く気分転換したい","わくわくしたい"], purposes:["気分転換","寝る前のひととき"],
         theme:"書店員と、困った店長と、本を愛する人々", vibe:"本屋あるあるの笑いと、本への愛。働く人の共感を呼ぶ一冊",
-        pages:300, tags:[], rec:{ age:"20代", gender:"女性", job:"サービス・接客職", type:"ESFP" } }
+        pages:320, price:"759円", buy:"https://books.rakuten.co.jp/rb/16778553/", trial:null,
+        synopsis:"吉祥寺の書店で契約社員として働く谷原京子は、薄給とクレーム対応に追われるなか、名前ばかり勇ましい「非」敏腕の店長・山本猛に日々苛立たされ、「マジで辞めてやる！」と思いながらも、本と小説を愛する気持ちで仕事に向き合っていく。2020年本屋大賞ノミネート作。",
+        tags:[], rec:{ age:"20代", gender:"女性", job:"サービス・接客職", type:"ESFP" } }
     ];
 
     /* ---------------- 選択肢の定義 ---------------- */
@@ -662,7 +727,9 @@
       answers: {},        // age, gender, volume, job, genres[], mood, purpose, length, typeCode
       diagAnswers: [],
       book: null,
-      relation: ""
+      relation: "",
+      candidates: null,   // スコア順のおすすめ候補（結果画面で確定）
+      candIdx: 0          // いま表示している候補の位置
     };
     let flowSteps = [];   // 現在のステップ列
     let stepIdx = 0;
@@ -673,14 +740,14 @@
 
     const BASE_STEPS = [
       { key:"age", label:"年代", title:"あなたの年代を教えてください", sub:"おすすめしてくれる人との結びつきに使います。", type:"single", options:OPT.age },
-      { key:"gender", label:"性別", title:"性別を教えてください", sub:"", type:"single", options:OPT.gender },
+      { key:"gender", label:"性別", title:"性別を教えてください", sub:"結びつきの目安に使います。任意です。", type:"single", options:OPT.gender, skippable:true },
       { key:"volume", label:"読書量", title:"ふだん、どのくらい本を読みますか？", sub:"長さの合う一冊を選ぶ目安にします。", type:"single", options:OPT.volume },
       { key:"job", label:"職種／経験", title:"いまの仕事や立場に近いものは？", sub:"任意です。スキップしてもおすすめは出ます。", type:"single", options:OPT.job, skippable:true },
       { key:"genres", label:"好きなジャンル", title:"好きなジャンルを選んでください", sub:"複数選べます。任意です。", type:"multi", options:OPT.genres, skippable:true },
       { key:"mood", label:"今の気分", title:"今、どんな本が読みたい気分ですか？", sub:"いちばん近いものをひとつ。任意です。", type:"single", options:OPT.mood, skippable:true },
       { key:"purpose", label:"読書の目的", title:"読書の時間に求めるものは？", sub:"いちばん近いものをひとつ。任意です。", type:"single", options:OPT.purpose, skippable:true },
       { key:"length", label:"本の長さ", title:"本の長さは、どのくらいがいいですか？", sub:"読み終わるまでの時間の目安で選んでください。任意です。", type:"single", options:OPT.length, skippable:true },
-      { key:"typeway", label:"性格タイプ", title:"最後に、性格タイプを教えてください", sub:"タイプが分かると、相性のいい人と結ばれやすくなります。", type:"typeway" }
+      { key:"typeway", label:"性格タイプ", title:"最後に、性格タイプを教えてください", sub:"タイプが分かると、相性のいい人と結ばれやすくなります。タイプが分からなければ『選ばない』でも大丈夫です。診断する場合は、別に8つの質問が加わります。", type:"typeway" }
     ];
 
     const flowCard = document.getElementById("flowCard");
@@ -821,7 +888,7 @@
         flowSteps = rest;
       }
       stepIdx++;
-      if (stepIdx >= flowSteps.length) { finishDiagIfNeeded(); renderRecommendation(); }
+      if (stepIdx >= flowSteps.length) { finishDiagIfNeeded(); state.candidates = null; state.candIdx = 0; renderRecommendation(); }
       else renderStep();
     }
 
@@ -838,7 +905,7 @@
 
     function goNext() {
       stepIdx++;
-      if (stepIdx >= flowSteps.length) { finishDiagIfNeeded(); renderRecommendation(); }
+      if (stepIdx >= flowSteps.length) { finishDiagIfNeeded(); state.candidates = null; state.candIdx = 0; renderRecommendation(); }
       else renderStep();
     }
     function goBack() {
@@ -856,38 +923,41 @@
       if (pages <= 550) return "1日30分で、10日〜2週間ほど";
       return "1日30分で、2〜3週間ほど（長く楽しめる一冊）";
     }
-    function pickBook() {
+    function scoreBook(b) {
       const a = state.answers;
-      let best = null, bestScore = -Infinity;
-      BOOKS.forEach(b => {
-        let s = 0;
-        (a.genres || []).forEach(g => { if (b.genres.indexOf(g) >= 0) s += 3; });
-        if (a.mood && b.moods.indexOf(a.mood) >= 0) s += 4;
-        if (a.purpose && b.purposes.indexOf(a.purpose) >= 0) s += 2;
-        if (a.typeCode && b.rec.type === a.typeCode) s += 3;
-        if (a.typeCode && (COMPAT[a.typeCode] || []).indexOf(b.rec.type) >= 0) s += 2;
-        if (a.age && b.rec.age === a.age) s += 1;
-        if (a.job && b.rec.job === a.job) s += 1;
-        if (a.volume === "月1冊未満" && b.pages <= 350) s += 2;
-        if (a.volume === "月5冊以上" && b.pages >= 400) s += 2;
-        if (a.length === "短めがいい（1〜2時間で読めるくらい）") {
-          if (b.pages <= 250) s += 6; else if (b.pages <= 350) s += 2;
-          if (b.pages >= 450) s -= 20; else if (b.pages > 350) s -= 8;
-          if (b.tags.indexOf("long") >= 0) s -= 12;
-        } else if (a.length === "ふつうでいい") {
-          if (b.pages >= 200 && b.pages <= 500) s += 2;
-          if (b.pages > 650) s -= 4;
-        } else if (a.length === "長くても大丈夫") {
-          if (b.pages >= 400) s += 3;
-        }
-        /* 入力内容から決まる小さな揺らぎで、同点の偏りをほぐす */
-        const seedStr = [a.age, a.gender, a.mood, a.typeCode].join("|");
-        let h = 0; for (let i = 0; i < seedStr.length; i++) h = (h * 31 + seedStr.charCodeAt(i)) % 997;
-        s += ((h + b.title.length * 7) % 5) * 0.1;
-        if (s > bestScore) { bestScore = s; best = b; }
-      });
-      return best;
+      let s = 0;
+      (a.genres || []).forEach(g => { if (b.genres.indexOf(g) >= 0) s += 3; });
+      if (a.mood && b.moods.indexOf(a.mood) >= 0) s += 4;
+      if (a.purpose && b.purposes.indexOf(a.purpose) >= 0) s += 2;
+      if (a.typeCode && b.rec.type === a.typeCode) s += 3;
+      if (a.typeCode && (COMPAT[a.typeCode] || []).indexOf(b.rec.type) >= 0) s += 2;
+      if (a.age && b.rec.age === a.age) s += 1;
+      if (a.job && b.rec.job === a.job) s += 1;
+      if (a.volume === "月1冊未満" && b.pages <= 350) s += 2;
+      if (a.volume === "月5冊以上" && b.pages >= 400) s += 2;
+      if (a.length === "短めがいい（1〜2時間で読めるくらい）") {
+        if (b.pages <= 250) s += 6; else if (b.pages <= 350) s += 2;
+        if (b.pages >= 450) s -= 20; else if (b.pages > 350) s -= 8;
+        if (b.tags.indexOf("long") >= 0) s -= 12;
+      } else if (a.length === "ふつうでいい") {
+        if (b.pages >= 200 && b.pages <= 500) s += 2;
+        if (b.pages > 650) s -= 4;
+      } else if (a.length === "長くても大丈夫") {
+        if (b.pages >= 400) s += 3;
+      }
+      /* 入力内容から決まる小さな揺らぎで、同点の偏りをほぐす */
+      const seedStr = [a.age, a.gender, a.mood, a.typeCode].join("|");
+      let h = 0; for (let i = 0; i < seedStr.length; i++) h = (h * 31 + seedStr.charCodeAt(i)) % 997;
+      s += ((h + b.title.length * 7) % 5) * 0.1;
+      return s;
     }
+    /* スコア順の候補リスト（「もう1冊見る」で次点を出すために使う） */
+    function scoredBooks() {
+      return BOOKS.map(b => ({ b: b, s: scoreBook(b) }))
+        .sort((x, y) => y.s - x.s)
+        .map(x => x.b);
+    }
+    function pickBook() { return scoredBooks()[0]; }
     function relationFor(book) {
       const a = state.answers, r = book.rec;
       const rt = typeByCode(r.type);
@@ -913,7 +983,9 @@
     }
 
     function renderRecommendation() {
-      const book = pickBook();
+      if (!state.candidates) { state.candidates = scoredBooks(); state.candIdx = 0; }
+      const book = state.candidates[state.candIdx];
+      const hasMore = state.candIdx < state.candidates.length - 1;
       state.book = book;
       const a = state.answers;
       const rt = typeByCode(book.rec.type);
@@ -935,15 +1007,24 @@
             '<dt>ジャンル</dt><dd>' + esc(book.genres.join("／")) + '</dd>' +
             '<dt>テーマ</dt><dd>' + esc(book.theme) + '</dd>' +
             '<dt>雰囲気</dt><dd>' + esc(book.vibe) + '</dd>' +
-            '<dt>長さ</dt><dd>' + pageRange(book.pages) + '</dd>' +
+            '<dt>あらすじ</dt><dd>' + esc(book.synopsis) + '</dd>' +
+            '<dt>価格</dt><dd>' + esc(book.price) + '<span style="display:block;font-size:12px;color:var(--ink-faint)">価格は変更される場合があります</span></dd>' +
+            '<dt>ページ数</dt><dd>' + book.pages + 'ページ</dd>' +
             '<dt>読了の目安</dt><dd>' + readTime(book.pages) + '</dd>' +
             (a.length ? '<dt>長さの希望</dt><dd>' + esc(a.length) + '</dd>' : "") +
           '</dl></div>' +
           '<p class="reason">' + reasonFor(book) + '</p>' +
+          '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 2px">' +
+            '<a class="btn" href="' + esc(book.buy) + '" target="_blank" rel="noopener" style="text-decoration:none">購入先を見る</a>' +
+            (book.trial ? '<a class="btn ghost" href="' + esc(book.trial) + '" target="_blank" rel="noopener" style="text-decoration:none">試し読み</a>' : "") +
+          '</div>' +
           (myType ? '<p class="field-note" style="text-align:center">あなたのタイプ：' + typeIcon(myType.code, 20) + myType.code + "｜" + esc(myType.name) + '</p>' : "") +
           '<div id="registerArea"></div>' +
           '<div class="flow-nav" style="justify-content:center;gap:16px">' +
-            '<button class="link-btn" type="button" id="restartBtn">はじめから選び直す</button>' +
+            (hasMore
+              ? '<button class="btn small" type="button" id="moreBtn">もう1冊見る</button>'
+              : '<span class="field-note" style="margin-top:0">おすすめはここまでです。条件を変えて選び直せます</span>') +
+            '<button class="link-btn" type="button" id="restartBtn">条件を変えて出し直す</button>' +
             '<button class="link-btn" type="button" id="toSenderBtn2">贈る人として本を申し出る →</button>' +
           '</div>' +
         '</div>';
@@ -952,9 +1033,16 @@
         trackEvent("match_complete");
       }
       renderRegister();
+      const moreBtn = document.getElementById("moreBtn");
+      if (moreBtn) moreBtn.addEventListener("click", () => {
+        state.candIdx++;
+        renderRecommendation();
+        flowCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
       document.getElementById("toSenderBtn2").addEventListener("click", () => { trackEvent("sender_start_click"); openSender(); });
       document.getElementById("restartBtn").addEventListener("click", () => {
         state.answers = {}; state.diagAnswers = []; state.book = null;
+        state.candidates = null; state.candIdx = 0;
         flowSteps = BASE_STEPS.slice(); stepIdx = 0; renderStep();
         document.getElementById("flow").scrollIntoView({ behavior: "smooth" });
       });
@@ -1225,6 +1313,8 @@
           '<p class="field-note" style="text-align:center">Googleフォームが開きます。掲載は運営の確認後です。</p>'
         : '<button class="btn" type="button" disabled>現在準備中です</button>' +
           '<p class="field-note" style="text-align:center">掲示板への投稿フォームは、準備ができ次第ここから開けるようになります。</p>';
+      const postLink = document.querySelector("#boardActions a.btn");
+      if (postLink) postLink.addEventListener("click", () => { trackEvent("board_post_click"); });
     }
     function scrollToBoard() {
       document.getElementById("board").scrollIntoView({ behavior: "smooth" });
