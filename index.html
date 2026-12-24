@@ -734,6 +734,7 @@
     let flowSteps = [];   // 現在のステップ列
     let stepIdx = 0;
     let matchCompleteFired = false;
+    let flowStartFired = false;
     function trackEvent(name) {
       if (typeof gtag === "function") gtag("event", name);
     }
@@ -755,9 +756,17 @@
 
     function totalSteps() { return flowSteps.length; }
     function progressHTML(note) {
-      const total = totalSteps();
-      const pct = total ? Math.round(((stepIdx) / total) * 100) : 0;
-      return '<div class="progress-meta"><span>' + (stepIdx + 1) + ' / ' + total + ' 問</span>' +
+      const step = flowSteps[stepIdx];
+      let label, pct;
+      if (step && step.type === "diag") {
+        label = "診断 " + (step.qi + 1) + " / " + DIAG.length;
+        pct = Math.round(((step.qi + 1) / DIAG.length) * 100);
+      } else {
+        const total = totalSteps();
+        label = "質問 " + (stepIdx + 1) + " / " + total;
+        pct = total ? Math.round(((stepIdx + 1) / total) * 100) : 0;
+      }
+      return '<div class="progress-meta"><span>' + label + '</span>' +
         '<span>' + esc(note || "全体で約1〜2分") + '</span></div>' +
         '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
     }
@@ -839,6 +848,10 @@
     }
 
     function onChoose(step, val, btn) {
+      if (!flowStartFired) {
+        flowStartFired = true;
+        trackEvent("flow_start");
+      }
       if (step.type === "single") {
         state.answers[step.key] = val;
         goNext();
