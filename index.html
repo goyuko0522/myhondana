@@ -254,6 +254,13 @@
       .board-post .post-text { font-size: 15px; margin: 0 0 10px; line-height: 1.85; }
       .board-post .poster { font-size: 13px; color: var(--ink-soft); margin: 0; }
       .board-post .poster .ptype { color: var(--accent); }
+      .board-post .post-date { font-size: 13px; color: var(--ink-faint); margin-left: auto; }
+      .board-post.real { border: 1.5px solid var(--line-strong); }
+      .real-tag { font-size: 13px; letter-spacing: .08em; color: var(--accent); border: 1px solid var(--accent); border-radius: 99px; padding: 1px 9px; }
+      .offer-flex { display: flex; gap: 12px; align-items: flex-start; margin-top: 8px; }
+      .offer-flex .spine { min-height: 56px; }
+      .offer-buy { font-size: 14px; margin: 8px 0 0; }
+      .offer-buy a { color: var(--accent); }
       .board-post .offer-row { margin-top: auto; padding-top: 12px; }
       .offer-example { margin-top: 12px; border-top: 1px dashed var(--line-strong); padding-top: 10px; }
       .offer-example .offer-book { font-size: 15.5px; font-weight: 600; margin: 7px 0 1px; line-height: 1.6; }
@@ -409,8 +416,11 @@
           2. 運営が確認して掲載（目安は数日以内）<br />
           3. 読んだ人が本をおすすめします。付かない場合は、運営からおすすめを出します。
         </div>
+        <h3 style="font-size:17px;font-weight:600;margin:0 0 4px">実際の投稿</h3>
+        <p class="shelf-note" style="text-align:left;margin:0 0 14px">運営が確認して掲載した、実際の投稿です。</p>
+        <div class="board-grid" id="boardRealGrid" style="margin-bottom:30px"></div>
         <h3 style="font-size:17px;font-weight:600;margin:0 0 4px">投稿の例</h3>
-        <p class="shelf-note" style="text-align:left;margin:0 0 14px">まだ実際の投稿はありません。最初の投稿を募集中です。以下は投稿の例です。</p>
+        <p class="shelf-note" style="text-align:left;margin:0 0 14px">最初の投稿が届きました。あなたの気分も投稿してみてください。以下は投稿の例です。</p>
         <p class="shelf-note" style="margin:0 0 8px;text-align:left">カテゴリで見る</p>
         <div class="shelf-filters" id="boardFilters" role="group" aria-label="掲示板の絞り込み（カテゴリ）" style="justify-content:flex-start"></div>
         <div class="board-grid" id="boardGrid"></div>
@@ -1478,8 +1488,43 @@
 
     /* ---------------- 掲示板 ----------------
        投稿はGoogleフォームで受け付け、運営が確認したものだけを
-       このページに反映する運用。いまは BOARD_SAMPLES の「投稿の例」のみ表示する。 */
+       このページに反映する運用。確認済みの実投稿は BOARD_POSTS に追加して
+       「実際の投稿」に表示し、BOARD_SAMPLES は「投稿の例」として表示する。 */
     const BOARD_CATS = ["今こんなことで悩んでいる", "読みたい本", "なりたい気分", "今の気持ち"];
+    /* 実投稿（Googleフォームの実データ）。性格タイプは未回答の場合は null にし、表示しない。 */
+    const BOARD_POSTS = [
+      { cat:"今の気持ち", text:"悲しい", date:"2026年12月21日", age:"20代", gender:"男性", job:"学生", volume:"ぼちぼち", type:null,
+        offer:{ title:"52ヘルツのクジラたち", from:"運営",
+          comment:"届かない声で歌い続けるクジラの物語です。声が届かないと感じる夜に、そっと寄り添ってくれる一冊だと思います。" } }
+    ];
+    function renderBoardReal() {
+      document.getElementById("boardRealGrid").innerHTML = BOARD_POSTS.map(p => {
+        const pt = p.type ? typeByCode(p.type) : null;
+        const ob = p.offer ? BOOKS.find(b => b.title === p.offer.title) : null;
+        return '<article class="board-post real">' +
+          '<div class="cat-row"><span class="cat-tag">' + esc(p.cat) + '</span><span class="real-tag">実際の投稿</span><span class="post-date">' + esc(p.date) + '</span></div>' +
+          '<p class="post-text">' + esc(p.text) + '</p>' +
+          '<p class="poster">' + esc(p.age) + '・' + esc(p.gender) + '・' + esc(p.job) +
+            (p.volume ? '<br />読書量：' + esc(p.volume) : '') +
+            (pt ? '<br /><span class="ptype">' + typeIcon(pt.code, 18) + pt.code + '｜' + esc(pt.name) + '</span>' : '') + '</p>' +
+          (p.offer ?
+            '<div class="offer-example"><span class="sample-tag">運営からのおすすめ</span>' +
+            '<div class="offer-flex">' +
+              (ob && ob.cover
+                ? '<img class="offer-thumb" src="' + esc(ob.cover) + '" alt="『' + esc(ob.title) + '』の表紙" style="margin-top:0" />'
+                : (ob ? '<div class="spine" style="--spine:' + ob.spine + '"></div>' : '')) +
+              '<div><p class="offer-book" style="margin-top:0">『' + esc(p.offer.title) + '』' +
+                (ob ? '<span class="offer-author">' + esc(ob.author) + '（' + esc(ob.label) + '）</span>' : '') + '</p>' +
+              '<p class="offer-note">' + esc(p.offer.comment) + '</p>' +
+              (ob && ob.buy ? '<p class="offer-buy"><a href="' + esc(ob.buy) + '" target="_blank" rel="noopener">購入先を見る</a></p>' : '') +
+              '</div></div></div>' : '') +
+          '<div class="offer-row"><button class="btn ghost small" type="button" data-offer-real>この人に本をおすすめする</button></div>' +
+        '</article>';
+      }).join("");
+      /* 送り手ティザーの開始ボタンと同じ動作（送り手フォームを開く）。計測イベントは付けない。 */
+      document.querySelectorAll("[data-offer-real]").forEach(b =>
+        b.addEventListener("click", openSender));
+    }
     const BOARD_SAMPLES = [
       { cat:"今こんなことで悩んでいる", text:"転職したばかりで、新しい環境にまだ慣れません。少し気持ちがほぐれる一冊があればうれしいです。", age:"30代", gender:"女性", job:"会社員", type:"INFP",
         offer:{ title:"ツバキ文具店", author:"小川糸", from:"40代・女性・主婦・主夫の人から" } },
@@ -1552,6 +1597,7 @@
     renderStep();
     renderShelfFilters();
     renderShelf();
+    renderBoardReal();
     renderBoardFilters();
     renderBoard();
     renderBoardActions();
